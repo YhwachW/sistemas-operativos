@@ -1,5 +1,7 @@
 # Prueba 2: capítulos 8, 9 y 10
 
+> 🆕 **Prueba 2 con unidades 7, 8, 9 y 10 y sin banquero:** [formulario](formulario-unidades-7-a-10.md) (2 páginas) y [19 ejercicios nuevos con solución](ejercicios-unidades-7-a-10.md). La unidad 7 es **sincronización: ejemplos clásicos** (lectores-escritores, filósofos, productor-consumidor, monitores; cap. 7 de Silberschatz 10.ª ed.), que se explica en [04 · Sincronización](../estudio/04-sincronizacion.md).
+
 | Capítulo | Tema | Dónde estudiarlo |
 |---|---|---|
 | **8** | Interbloqueo: 4 condiciones, grafo de asignación, prevención, evitación (**banquero**), detección y recuperación | [05 · Interbloqueo](../estudio/05-interbloqueo.md) |
