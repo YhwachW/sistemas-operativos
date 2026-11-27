@@ -1,6 +1,6 @@
 # Prueba 2: capítulos 8, 9 y 10
 
-> 🆕 **Prueba 2 con unidades 7, 8, 9 y 10 y sin banquero:** [formulario](formulario-unidades-7-a-10.md) (2 páginas) y [19 ejercicios nuevos con solución](ejercicios-unidades-7-a-10.md). La unidad 7 es **sincronización: ejemplos clásicos** (lectores-escritores, filósofos, productor-consumidor, monitores; cap. 7 de Silberschatz 10.ª ed.), que se explica en [04 · Sincronización](../estudio/04-sincronizacion.md).
+> 🆕 **Prueba 2 con unidades 7, 8, 9 y 10 y sin banquero:** [formulario](formulario-unidades-7-a-10.md) (revisado con las pautas 2009-2026) y [19 ejercicios nuevos con solución](ejercicios-unidades-7-a-10.md). La unidad 7 es **sincronización: ejemplos clásicos** (lectores-escritores, filósofos, productor-consumidor, monitores; cap. 7 de Silberschatz 10.ª ed.), que se explica en [04 · Sincronización](../estudio/04-sincronizacion.md).
 
 | Capítulo | Tema | Dónde estudiarlo |
 |---|---|---|
