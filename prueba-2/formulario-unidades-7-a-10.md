@@ -26,7 +26,7 @@ subtitle: "Sistemas Operativos (UTEM, prof. J. Morris) · sin algoritmo del banq
 
 **Sección crítica, 3 requisitos:** (1) **exclusión mutua**, (2) **progreso**, (3) **espera limitada** (sin inanición).
 
-| Operación | Qué hace (BACI / curso) |
+| Operación | Qué hace |
 |---|---|
 | `wait(S)` = P = *down* | Si S > 0, resta 1 y sigue. Si S = 0, el proceso **se bloquea** en la cola de S |
 | `signal(S)` = V = *up* | Si hay bloqueados, **despierta a uno**; si no, suma 1 |
@@ -44,12 +44,12 @@ subtitle: "Sistemas Operativos (UTEM, prof. J. Morris) · sin algoritmo del banq
 📌 **Ex. 2025-1 (15 pts), estacionamiento de 5 autos con una barrera** (la pauta lo pide en C o Python):
 `cupos = 5` (contador) y `barrera = 1` (mutex). Auto: `wait(cupos); wait(barrera); entrar; signal(barrera); … estacionado …; wait(barrera); salir; signal(barrera); signal(cupos);`
 
-| | BACI | Python | C (POSIX) |
+| | Pseudocódigo | Python | C (POSIX) |
 |---|---|---|---|
-| Contador | `semaphore s = 5;` | `threading.Semaphore(5)` | `sem_t s; sem_init(&s, 0, 5);` |
+| Contador | `semaforo s = 5;` | `threading.Semaphore(5)` | `sem_t s; sem_init(&s, 0, 5);` |
 | wait / signal | `wait(s); signal(s);` | `s.acquire()` / `s.release()` | `sem_wait(&s)` / `sem_post(&s)` |
-| Mutex | `binarysem m = 1;` | `threading.Lock()` · `with m:` | `pthread_mutex_lock / unlock` |
-| Procesos | `cobegin { p(1); p(2); }` | `Thread(target=f).start()` + `join()` | `pthread_create` + `pthread_join` |
+| Mutex | `mutex m = 1;` | `threading.Lock()` · `with m:` | `pthread_mutex_lock / unlock` |
+| Procesos | — | `Thread(target=f).start()` + `join()` | `pthread_create` + `pthread_join` |
 
 **Productor-consumidor (búfer de N):** `vacios = N`, `llenos = 0`, `mutex = 1`. Productor: `wait(vacios); wait(mutex); poner; signal(mutex); signal(llenos);` · Consumidor: `wait(llenos); wait(mutex); sacar; signal(mutex); signal(vacios);`
 
@@ -57,7 +57,7 @@ subtitle: "Sistemas Operativos (UTEM, prof. J. Morris) · sin algoritmo del banq
 
 **Filósofos (5 palillos):** si todos toman el izquierdo a la vez → **deadlock**. Soluciones: máximo **4** sentados (`sala = 4`) · **asimétrica** · tomar **los dos o ninguno** (monitor).
 
-**Monitor:** exclusión automática (uno dentro a la vez). `waitc(c)`: duerme y **suelta el monitor** · `signalc(c)`: despierta a uno; **si nadie espera, se pierde** (no se acumula como `signal`).
+**Monitor:** exclusión automática (uno dentro a la vez). `c.wait()`: duerme y **suelta el monitor** · `c.signal()`: despierta a uno; **si nadie espera, se pierde** (no se acumula como `signal`).
 
 📌 **P1 2025-2:** en un **multiprocesador con memoria común**, el principal problema del SO es **proteger sus propias secciones críticas** (varias CPU ejecutan código del SO a la vez).
 

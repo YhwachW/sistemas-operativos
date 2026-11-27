@@ -54,7 +54,7 @@ Búfer de **N = 3** espacios. Indica los valores iniciales de `vacios`, `llenos`
 
 ### Ejercicio 6 · Monitor (15 pts)
 
-Una sala de estudio tiene capacidad para **3** alumnos. Escribe un **monitor** `Sala` con los procedimientos `entrar()` y `salir()`, usando una variable condición. Luego escribe la misma solución con semáforos y explica una diferencia entre `signalc` y `signal`.
+Una sala de estudio tiene capacidad para **3** alumnos. Escribe un **monitor** `Sala` con los procedimientos `entrar()` y `salir()`, usando una variable condición. Luego escribe la misma solución con semáforos y explica una diferencia entre `c.signal()` del monitor y `signal` del semáforo.
 
 ### Ejercicio 7 · Orden con semáforos (15 pts)
 
@@ -208,7 +208,7 @@ b) Solo **21 y 17** son correctos (equivalen a una ejecución en serie). En 15 y
 | 7 | P3 signal | 1 | 1 | — | nadie espera: suma |
 | 8 | P4 signal | 2 | 2 | — | vuelve al inicio |
 
-\* En BACI `signal` despierta a uno **al azar**; con cola FIFO es P3. En el libro, **un valor negativo indica cuántos procesos están esperando** (|S|).
+\* Con cola FIFO se despierta a P3 (el que lleva más tiempo esperando). En el libro, **un valor negativo indica cuántos procesos están esperando** (|S|).
 
 ### Solución 3
 
@@ -280,22 +280,22 @@ monitor Sala {
   condition hay_cupo;
 
   void entrar() {
-    if (dentro == 3) waitc(hay_cupo);   // duerme y suelta el monitor
+    if (dentro == 3) hay_cupo.wait();    // duerme y suelta el monitor
     dentro = dentro + 1;
   }
   void salir() {
     dentro = dentro - 1;
-    signalc(hay_cupo);                  // despierta a uno, si hay
+    hay_cupo.signal();                  // despierta a uno, si hay
   }
   init { dentro = 0; }
 }
 ```
 
-> Con semántica de **Hoare** (la de BACI) el `if` basta: el despertado entra de inmediato y encuentra el cupo. Con semántica Mesa se usaría `while`.
+> Si el despertado entra de inmediato al monitor (semántica de Hoare), el `if` basta. Si no (semántica Mesa), se usa `while`.
 
 Con semáforos: `semaphore cupos = 3;` · alumno: `wait(cupos); estudiar; signal(cupos);`
 
-**Diferencia:** `signal` de un semáforo **se acumula** (si nadie espera, suma 1); `signalc` **se pierde** si nadie espera en la condición. Por eso el monitor necesita la variable `dentro`.
+**Diferencia:** `signal` de un semáforo **se acumula** (si nadie espera, suma 1); `c.signal()` **se pierde** si nadie espera en la condición. Por eso el monitor necesita la variable `dentro`.
 
 ### Solución 7
 
